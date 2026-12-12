@@ -17,3 +17,5 @@
 Основные файлы конфигурации, например `main.tf`, и файл блокировки версий провайдеров `.terraform.lock.hcl` можно добавить в Git. Правила для сохранённых планов и файлов графов в примере закомментированы.
 
 [Шаблон Terraform.gitignore](https://github.com/github/gitignore/blob/main/Terraform.gitignore)
+
+This repository contains practical exercises from the Netology DevOps course.
