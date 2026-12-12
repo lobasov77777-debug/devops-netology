@@ -23,3 +23,7 @@ This repository contains practical exercises from the Netology DevOps course.
 ## Теги
 
 Тег `v0.0` указывает непосредственно на коммит. Аннотированный тег `v0.1` хранит сообщение о версии.
+
+## Ветка исправления
+
+Ветка `fix` создана от коммита `d401ad8` (`Prepare to delete and move`). В ней хранится отдельная правка README.
