@@ -19,3 +19,7 @@
 [Шаблон Terraform.gitignore](https://github.com/github/gitignore/blob/main/Terraform.gitignore)
 
 This repository contains practical exercises from the Netology DevOps course.
+
+## Теги
+
+Тег `v0.0` указывает непосредственно на коммит. Аннотированный тег `v0.1` хранит сообщение о версии.
