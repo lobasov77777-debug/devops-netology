@@ -1,0 +1,14 @@
++ docker pull hashicorp/terraform:latest
+latest: Pulling from hashicorp/terraform
+Digest: sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f
+Status: Image is up to date for hashicorp/terraform:latest
+docker.io/hashicorp/terraform:latest
++ docker save hashicorp/terraform:latest -o terraform.tar
++ dive --source docker-archive --json dive.json terraform.tar
+Image Source: docker-archive://terraform.tar
+Extracting image from docker-archive... (this can take a while for large images)
+Analyzing image...
+Exporting image to 'dive.json'...
++ python3 -c 'import json; d=json.load(open("dive.json")); print(list(d)); print([(x["index"],x["command"][:95]) for x in d["layer"]])'
+['layer', 'image']
+[(0, 'ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit'), (1, 'RUN |4 PRODUCT_VERSION=1.17.3 PRODUCT_REVISION=ae1d170d0a48b0b5f70666c43d6d190c9ca49b55 BIN_NAM'), (2, 'COPY LICENSE /usr/share/doc/terraform/LICENSE.txt # buildkit'), (3, 'COPY dist/linux/amd64/terraform /bin/terraform # buildkit')]

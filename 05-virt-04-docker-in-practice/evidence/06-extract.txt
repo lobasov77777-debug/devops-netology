@@ -1,0 +1,17 @@
+++ python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["Layers"][3])'
+++ tar xOf terraform.tar manifest.json
++ layer=blobs/sha256/a5bd57a1e1648d9cc9a761a634354cade3bbfd4e8bc17e27b219b645bcc3685e
++ tar -xvf - bin/terraform
++ tar xOf terraform.tar blobs/sha256/a5bd57a1e1648d9cc9a761a634354cade3bbfd4e8bc17e27b219b645bcc3685e
+bin/terraform
++ ls -lh bin/terraform
+-rwxr-xr-x 1 vagrant vagrant 124M Dec  2 12:53 bin/terraform
++ CHECKPOINT_DISABLE=1
++ bin/terraform version
+Terraform v1.17.3
+on linux_amd64
+
++ sha256sum bin/terraform
+1adb12a74e822f9e41db5716c1b07e361bd488aaf984d5bb6b315ec07b2b7525  bin/terraform
++ docker run --rm --entrypoint sha256sum hashicorp/terraform:latest /bin/terraform
+1adb12a74e822f9e41db5716c1b07e361bd488aaf984d5bb6b315ec07b2b7525  /bin/terraform

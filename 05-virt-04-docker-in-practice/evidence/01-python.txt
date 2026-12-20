@@ -1,0 +1,11 @@
+Python 3.12.16
+/home/vagrant/practice4/.venv/bin/uvicorn
+"TIME: 2026-12-20 09:03:00, IP: 127.0.0.1"
+INFO:     Started server process [4182]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5001 (Press CTRL+C to quit)
+Приложение запускается...
+practice_events
+TIME: 2026-12-20 09:03:01, IP: 127.0.0.1
+{'total_records': 1, 'records': [{'id': 1, 'request_date': '2026-12-20 09:03:01', 'request_ip': '127.0.0.1'}]}

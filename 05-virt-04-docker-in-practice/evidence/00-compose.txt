@@ -1,0 +1,7 @@
+bash: line 4: docker-compose: command not found
+Docker Compose version v2.35.1
+time="2026-12-20T08:58:21Z" level=warning msg="/home/vagrant/practice4/project/proxy.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+db
+ingress-proxy
+reverse-proxy
+web

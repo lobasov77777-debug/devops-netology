@@ -1,0 +1,12 @@
+{
+  "id": "che2cjsqorcpag3bg57j",
+  "image_id": "crpqf29hjreu7qmf3qc5",
+  "scanned_at": "2026-12-20T09:06:27.157Z",
+  "status": "READY",
+  "vulnerabilities": {
+    "high": "51",
+    "medium": "72",
+    "low": "68",
+    "undefined": "11"
+  }
+}

@@ -1,0 +1,1 @@
+* * * * * root /opt/backup.sh >> /var/log/practice-backup.log 2>&1

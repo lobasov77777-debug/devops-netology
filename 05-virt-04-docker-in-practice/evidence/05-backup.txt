@@ -1,0 +1,14 @@
+* * * * * root /opt/backup.sh >> /var/log/practice-backup.log 2>&1
++ sudo cat /etc/cron.d/practice-backup
++ sudo ls -lh /opt/backup
+total 12K
+-rw------- 1 root root 746 Dec 20 09:08 20261220T090843Z.sql.gz
+-rw------- 1 root root 768 Dec 20 09:09 20261220T090901Z.sql.gz
+-rw------- 1 root root 932 Dec 20 09:10 20261220T091001Z.sql.gz
++ sudo bash -c 'gzip -tv /opt/backup/*.sql.gz'
+/opt/backup/20261220T090843Z.sql.gz:	 OK
+/opt/backup/20261220T090901Z.sql.gz:	 OK
+/opt/backup/20261220T091001Z.sql.gz:	 OK
+/opt/backup/20261220T090901Z.sql.gz
+/opt/backup/20261220T091001Z.sql.gz
++ sudo grep '^/opt/backup/' /var/log/practice-backup.log

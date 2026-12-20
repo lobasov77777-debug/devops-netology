@@ -1,0 +1,10 @@
++ docker context ls
+NAME         DESCRIPTION                               DOCKER ENDPOINT                ERROR
+default *    Current DOCKER_HOST based configuration   unix:///var/run/docker.sock
+practice04                                             ssh://yc-user@84.201.171.136
++ docker --context practice04 ps -a
+CONTAINER ID   IMAGE              COMMAND                  CREATED          STATUS                   PORTS                      NAMES
+79641a5af746   practice-web:1.0   "uvicorn main:app --…"   35 seconds ago   Up 35 seconds                                       shvirtd-example-python-web-1
+8b1cda63debe   nginx:latest       "/docker-entrypoint.…"   2 minutes ago    Up 2 minutes                                        shvirtd-example-python-ingress-proxy-1
+16efb2efc467   haproxy:2.4        "docker-entrypoint.s…"   2 minutes ago    Up About a minute        127.0.0.1:8080->8080/tcp   shvirtd-example-python-reverse-proxy-1
+ff69d3fd688e   mysql:8            "docker-entrypoint.s…"   2 minutes ago    Up 2 minutes (healthy)   3306/tcp, 33060/tcp        shvirtd-example-python-db-1
