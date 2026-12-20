@@ -1,0 +1,92 @@
+
+$ ls -1
+compose.include.yaml
+compose.initial.yaml
+docker-compose.yaml
+portainer-stack.yaml
+
+$ cp compose.initial.yaml compose.yaml
+
+$ docker compose up -d
+time="2026-12-20T08:41:13Z" level=warning msg="Found multiple config files with supported names: /tmp/netology-docker-intro/task5/compose.yaml, /tmp/netology-docker-intro/task5/docker-compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="Using /tmp/netology-docker-intro/task5/compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="/tmp/netology-docker-intro/task5/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container task5-portainer-1  Creating
+ Container task5-portainer-1  Created
+ Container task5-portainer-1  Starting
+ Container task5-portainer-1  Started
+
+$ docker compose ps
+time="2026-12-20T08:41:13Z" level=warning msg="Found multiple config files with supported names: /tmp/netology-docker-intro/task5/compose.yaml, /tmp/netology-docker-intro/task5/docker-compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="Using /tmp/netology-docker-intro/task5/compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="/tmp/netology-docker-intro/task5/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                IMAGE                           COMMAND        SERVICE     CREATED                  STATUS                  PORTS
+task5-portainer-1   portainer/portainer-ce:latest   "/portainer"   portainer   Less than a second ago   Up Less than a second
+time="2026-12-20T08:41:13Z" level=warning msg="Found multiple config files with supported names: /tmp/netology-docker-intro/task5/compose.yaml, /tmp/netology-docker-intro/task5/docker-compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="Using /tmp/netology-docker-intro/task5/compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="/tmp/netology-docker-intro/task5/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+
+$ cp compose.include.yaml compose.yaml
+
+$ cat compose.yaml
+version: "3"
+include:
+  - ./docker-compose.yaml
+services:
+  portainer:
+    network_mode: host
+    image: portainer/portainer-ce:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+$ docker compose up -d
+time="2026-12-20T08:41:13Z" level=warning msg="Found multiple config files with supported names: /tmp/netology-docker-intro/task5/compose.yaml, /tmp/netology-docker-intro/task5/docker-compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="Using /tmp/netology-docker-intro/task5/compose.yaml"
+time="2026-12-20T08:41:13Z" level=warning msg="/tmp/netology-docker-intro/task5/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+time="2026-12-20T08:41:13Z" level=warning msg="/tmp/netology-docker-intro/task5/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network task5_default  Creating
+ Network task5_default  Created
+ Container task5-portainer-1  Running
+ Container task5-registry-1  Creating
+ Container task5-registry-1  Created
+ Container task5-registry-1  Starting
+ Container task5-registry-1  Started
+
+$ docker compose ps
+time="2026-12-20T08:41:14Z" level=warning msg="Found multiple config files with supported names: /tmp/netology-docker-intro/task5/compose.yaml, /tmp/netology-docker-intro/task5/docker-compose.yaml"
+time="2026-12-20T08:41:14Z" level=warning msg="Using /tmp/netology-docker-intro/task5/compose.yaml"
+time="2026-12-20T08:41:14Z" level=warning msg="/tmp/netology-docker-intro/task5/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+time="2026-12-20T08:41:14Z" level=warning msg="/tmp/netology-docker-intro/task5/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                IMAGE                           COMMAND                  SERVICE     CREATED        STATUS                  PORTS
+task5-portainer-1   portainer/portainer-ce:latest   "/portainer"             portainer   1 second ago   Up 1 second
+task5-registry-1    registry:2                      "/entrypoint.sh /etc…"   registry    1 second ago   Up Less than a second   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+
+$ docker tag custom-nginx:1.0.0 127.0.0.1:5000/custom-nginx:latest
+
+$ curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5000/v2/
+{}
+$ docker push 127.0.0.1:5000/custom-nginx:latest
+The push refers to repository [127.0.0.1:5000/custom-nginx]
+b85666bbf12c: Preparing
+2e174fd56089: Preparing
+727839498dfa: Preparing
+508937af8963: Preparing
+e9b5d470f331: Preparing
+5e1b8f458cec: Preparing
+d89e58119fc7: Preparing
+eb5f13bce993: Preparing
+5e1b8f458cec: Waiting
+d89e58119fc7: Waiting
+eb5f13bce993: Waiting
+2e174fd56089: Pushed
+e9b5d470f331: Pushed
+508937af8963: Pushed
+727839498dfa: Pushed
+b85666bbf12c: Pushed
+5e1b8f458cec: Pushed
+d89e58119fc7: Pushed
+eb5f13bce993: Pushed
+latest: digest: sha256:7e50979f41f94d4603c19e7266aff7831bfb26bb6ef2287fffdbe3d027641f1c size: 1985
+
+$ curl -fsS http://127.0.0.1:5000/v2/custom-nginx/tags/list
+{"name":"custom-nginx","tags":["latest"]}

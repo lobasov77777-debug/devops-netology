@@ -1,0 +1,43 @@
+
+$ docker inspect -f '{{.Id}}' custom-nginx-t2
+1d6b5b4b6dd5c37660973482234c5dc333445dfb701e95f6f3b972901cfdcf5e
+
+$ docker stop custom-nginx-t2
+custom-nginx-t2
+
+$ sudo systemctl stop docker.socket docker.service
+
+$ sudo python3 repair_ports.py 1d6b5b4b6dd5c37660973482234c5dc333445dfb701e95f6f3b972901cfdcf5e
+PortBindings: {"81/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8080"}]}
+ExposedPorts: {"81/tcp": {}}
+
+$ sudo systemctl start docker
+
+$ docker start custom-nginx-t2
+custom-nginx-t2
+
+$ docker inspect -f '{{.Id}}' custom-nginx-t2
+1d6b5b4b6dd5c37660973482234c5dc333445dfb701e95f6f3b972901cfdcf5e
+
+$ docker port custom-nginx-t2
+81/tcp -> 127.0.0.1:8080
+
+$ curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/
+<html>
+<head>
+Hey, Netology
+</head>
+<body>
+<h1>I will be DevOps Engineer!</h1>
+</body>
+</html>
+
+$ docker ps --filter name=custom-nginx-t2
+CONTAINER ID   IMAGE                COMMAND                  CREATED         STATUS                  PORTS                    NAMES
+1d6b5b4b6dd5   custom-nginx:1.0.0   "/docker-entrypoint.…"   3 minutes ago   Up Less than a second   127.0.0.1:8080->81/tcp   custom-nginx-t2
+
+$ docker rm -f custom-nginx-t2
+custom-nginx-t2
+
+$ docker ps -a --filter name=custom-nginx-t2
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

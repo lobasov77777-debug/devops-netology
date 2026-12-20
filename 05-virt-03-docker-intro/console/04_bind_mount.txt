@@ -1,0 +1,28 @@
+
+$ pwd
+/tmp/netology-docker-intro/bind-data
+
+$ docker run -d --name netology-t4-centos -v "$(pwd):/data" centos:7 sleep infinity
+d31ce3caa18c6fbe9b67d1fc2981c7cbb0760e246c395fed1da3f50e0dce44dd
+
+$ docker run -d --name netology-t4-debian -v "$(pwd):/data" debian:bookworm-slim sleep infinity
+f483a65984b462d952a2785d34a855cf806311aba1a91401f2a66b7f292a2238
+
+$ docker exec -it netology-t4-centos sh -c "echo File created in CentOS > /data/from-centos.txt"
+
+$ echo File created on the host > from-host.txt
+
+$ docker exec -it netology-t4-debian sh -c "ls -l /data; cat /data/from-centos.txt /data/from-host.txt"
+total 8
+-rw-r--r-- 1 root root 23 Dec 19 13:26 from-centos.txt
+-rw-rw-r-- 1 1000 1000 25 Dec 19 13:26 from-host.txt
+File created in CentOS
+File created on the host
+
+$ docker stop netology-t4-centos netology-t4-debian
+netology-t4-centos
+netology-t4-debian
+
+$ docker rm netology-t4-centos netology-t4-debian
+netology-t4-centos
+netology-t4-debian

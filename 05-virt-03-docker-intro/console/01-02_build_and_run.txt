@@ -1,0 +1,97 @@
+
+$ docker version && docker compose version
+Client: Docker Engine - Community
+ Version:           28.1.1
+ API version:       1.49
+ Go version:        go1.23.8
+ Git commit:        4eba377
+ Built:             Fri Apr 18 09:52:18 2025
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          28.1.1
+  API version:      1.49 (minimum version 1.24)
+  Go version:       go1.23.8
+  Git commit:       01f442b
+  Built:            Fri Apr 18 09:52:18 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.7.27
+  GitCommit:        05044ec0a9a75232cad458027ca83437aae3f4da
+ runc:
+  Version:          1.2.5
+  GitCommit:        v1.2.5-0-g59923ef
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Docker Compose version v2.35.1
+
+$ docker image ls nginx:1.29.0
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE
+nginx        1.29.0    7a073be66c4c   17 months ago   192MB
+
+$ cat Dockerfile
+FROM nginx:1.29.0
+COPY index.html /usr/share/nginx/html/index.html
+
+$ docker build --progress=plain -t custom-nginx:1.0.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 104B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.29.0
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 132B done
+#4 DONE 0.1s
+
+#5 [1/2] FROM docker.io/library/nginx:1.29.0
+#5 DONE 0.2s
+
+#6 [2/2] COPY index.html /usr/share/nginx/html/index.html
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 writing image sha256:efba3c7a3cf90eda801b60ce91a96b1dd4e6eeae79f3f7fb6f0344d17d99e666 done
+#7 naming to docker.io/library/custom-nginx:1.0.0 done
+#7 DONE 0.1s
+
+$ docker image ls custom-nginx:1.0.0
+REPOSITORY     TAG       IMAGE ID       CREATED                  SIZE
+custom-nginx   1.0.0     efba3c7a3cf9   Less than a second ago   192MB
+
+$ docker run -d --name kolesnikova-aa-custom-nginx-t2 -p 127.0.0.1:8080:80 custom-nginx:1.0.0
+1d6b5b4b6dd5c37660973482234c5dc333445dfb701e95f6f3b972901cfdcf5e
+
+$ docker rename kolesnikova-aa-custom-nginx-t2 custom-nginx-t2
+
+$ date +"%d-%m-%Y %T.%N %Z" ; sleep 0.150 ; docker ps ; ss -tlpn | grep 127.0.0.1:8080 ; docker logs custom-nginx-t2 -n1 ; docker exec -it custom-nginx-t2 base64 /usr/share/nginx/html/index.html
+19-12-2026 13:23:03.260783015 UTC
+CONTAINER ID   IMAGE                COMMAND                  CREATED        STATUS                  PORTS                    NAMES
+1d6b5b4b6dd5   custom-nginx:1.0.0   "/docker-entrypoint.…"   1 second ago   Up Less than a second   127.0.0.1:8080->80/tcp   custom-nginx-t2
+LISTEN   0        4096           127.0.0.1:8080          0.0.0.0:*
+2026/12/19 13:23:03 [notice] 1#1: start worker process 28
+PGh0bWw+CjxoZWFkPgpIZXksIE5ldG9sb2d5CjwvaGVhZD4KPGJvZHk+CjxoMT5JIHdpbGwgYmUg
+RGV2T3BzIEVuZ2luZWVyITwvaDE+CjwvYm9keT4KPC9odG1sPgo=
+
+$ curl -fsS http://127.0.0.1:8080/
+<html>
+<head>
+Hey, Netology
+</head>
+<body>
+<h1>I will be DevOps Engineer!</h1>
+</body>
+</html>

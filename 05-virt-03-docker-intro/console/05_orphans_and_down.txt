@@ -1,0 +1,49 @@
+
+$ curl -fsS http://127.0.0.1:9090/
+<html>
+<head>
+Hey, Netology
+</head>
+<body>
+<h1>I will be DevOps Engineer!</h1>
+</body>
+</html>
+
+$ rm -- compose.yaml
+
+$ docker compose up -d
+time="2026-12-20T08:43:22Z" level=warning msg="/tmp/netology-docker-intro/task5/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+time="2026-12-20T08:43:22Z" level=warning msg="Found orphan containers ([task5-portainer-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container task5-registry-1  Running
+
+$ docker compose up -d --remove-orphans
+time="2026-12-20T08:43:22Z" level=warning msg="/tmp/netology-docker-intro/task5/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container task5-portainer-1  Stopping
+ Container task5-portainer-1  Stopped
+ Container task5-portainer-1  Removing
+ Container task5-portainer-1  Removed
+ Container task5-registry-1  Running
+
+$ docker compose down --volumes
+time="2026-12-20T08:43:22Z" level=warning msg="/tmp/netology-docker-intro/task5/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container task5-registry-1  Stopping
+ Container task5-registry-1  Stopped
+ Container task5-registry-1  Removing
+ Container task5-registry-1  Removed
+ Network task5_default  Removing
+ Network task5_default  Removed
+
+$ docker compose -p netology-nginx -f portainer-stack.yaml down --volumes
+time="2026-12-20T08:43:22Z" level=warning msg="/tmp/netology-docker-intro/task5/portainer-stack.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container netology-nginx-nginx-1  Stopping
+ Container netology-nginx-nginx-1  Stopped
+ Container netology-nginx-nginx-1  Removing
+ Container netology-nginx-nginx-1  Removed
+ Network netology-nginx_default  Removing
+ Network netology-nginx_default  Removed
+
+$ docker volume rm 47e041af1db978efea4f074848e7f89e5cb58dbe517e5b78c3dad6458781f7fc
+47e041af1db978efea4f074848e7f89e5cb58dbe517e5b78c3dad6458781f7fc
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

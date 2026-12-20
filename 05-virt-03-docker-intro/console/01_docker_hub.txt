@@ -1,0 +1,35 @@
++ docker tag custom-nginx:1.0.0 sorokonozhka/custom-nginx:1.0.0
++ docker push sorokonozhka/custom-nginx:1.0.0
+The push refers to repository [docker.io/sorokonozhka/custom-nginx]
+b85666bbf12c: Preparing
+2e174fd56089: Preparing
+727839498dfa: Preparing
+508937af8963: Preparing
+e9b5d470f331: Preparing
+5e1b8f458cec: Preparing
+d89e58119fc7: Preparing
+eb5f13bce993: Preparing
+5e1b8f458cec: Waiting
+d89e58119fc7: Waiting
+eb5f13bce993: Waiting
+e9b5d470f331: Mounted from library/nginx
+727839498dfa: Mounted from library/nginx
+2e174fd56089: Mounted from library/nginx
+508937af8963: Mounted from library/nginx
+b85666bbf12c: Pushed
+d89e58119fc7: Mounted from library/nginx
+5e1b8f458cec: Mounted from library/nginx
+eb5f13bce993: Mounted from library/nginx
+1.0.0: digest: sha256:10c7106aee1e08f32a7da0aaba4116ce8415ffb2361fe6216b97493ab9c160c9 size: 1985
++ set +x
+Docker logout completed. Temporary Docker configuration removed.
++ docker pull sorokonozhka/custom-nginx:1.0.0
+1.0.0: Pulling from sorokonozhka/custom-nginx
+Digest: sha256:10c7106aee1e08f32a7da0aaba4116ce8415ffb2361fe6216b97493ab9c160c9
+Status: Image is up to date for sorokonozhka/custom-nginx:1.0.0
+docker.io/sorokonozhka/custom-nginx:1.0.0
++ docker image inspect sorokonozhka/custom-nginx:1.0.0 --format '{{.Id}}'
+sha256:efba3c7a3cf90eda801b60ce91a96b1dd4e6eeae79f3f7fb6f0344d17d99e666
++ set +x
+index.html matches the original file byte for byte.
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
