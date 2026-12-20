@@ -1,0 +1,14 @@
++ date -u
+Sun Dec 20 16:23:57 UTC 2026
++ sudo docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+051c4o62fbeoy1er7b3lgzl4l *   manager    Ready     Active         Leader           29.1.3
+suv1ssyiyn8kunyqhtk6x3loj     worker1    Ready     Active                          29.1.3
+xuar6pv12fyktryhkfku6f4zd     worker2    Ready     Active                          29.1.3
++ git -C project rev-parse HEAD
+7ef5014e1921da5698c786ca25c15fd597835b5a
++ tail -4 build.log
+Step 3/12 : COPY requirements.txt .
+ ---> 07356690678d
+Step 4/12 : RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+ ---> Running in 8c577b8a07c6

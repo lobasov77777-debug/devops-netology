@@ -1,0 +1,77 @@
+---
+- name: Prepare Docker
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Install Docker on each node
+      apt:
+        name: docker.io
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Enable the daemon
+      service:
+        name: docker
+        state: started
+        enabled: true
+    - name: Read current Swarm status
+      command: docker info --format '{{ "{{" }}.Swarm.LocalNodeState{{ "}}" }}'
+      register: state
+      changed_when: false
+
+- name: Bootstrap leader
+  hosts: manager
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Initialize Swarm
+      command: docker swarm init --advertise-addr {{ private_ip }}
+      when: state.stdout != 'active'
+      no_log: true
+    - name: Obtain the worker token
+      command: docker swarm join-token -q worker
+      register: worker_token
+      changed_when: false
+      no_log: true
+
+- name: Connect workers
+  hosts: workers
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Join over private network
+      command: docker swarm join --token {{ hostvars.manager.worker_token.stdout }} {{ hostvars.manager.private_ip }}:2377
+      when: state.stdout != 'active'
+      no_log: true
+
+- name: Deploy the monitoring stack
+  hosts: manager
+  gather_facts: false
+  tasks:
+    - name: Show nodes
+      become: true
+      command: docker node ls
+      register: nodes
+      changed_when: false
+    - debug:
+        var: nodes.stdout_lines
+    - name: Create Grafana secret
+      become: true
+      shell: docker secret inspect grafana_pass >/dev/null 2>&1 || openssl rand -hex 24 | docker secret create grafana_pass -
+      no_log: true
+    - name: Deploy from the manager
+      become: true
+      command: docker stack deploy --resolve-image never -c monitor.yml swarm_monitoring
+      args:
+        chdir: /home/ubuntu
+    - name: Wait for Grafana
+      uri:
+        url: http://127.0.0.1:3000/api/health
+        return_content: true
+      register: grafana
+      until: grafana.status == 200 and grafana.json.database == 'ok'
+      retries: 48
+      delay: 5
+    - debug:
+        var: grafana.json

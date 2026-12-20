@@ -1,0 +1,19 @@
++ git -C project rev-parse HEAD
+7ef5014e1921da5698c786ca25c15fd597835b5a
++ tail -2 build.log
+Successfully built bc580f22f94d
+Successfully tagged practice-web:swarm
++ sudo docker stack services practice
+ID             NAME           MODE         REPLICAS   IMAGE                PORTS
+t97ux5dl9946   practice_db    replicated   1/1        mysql:8              
+u27674ahi21x   practice_web   replicated   1/1        practice-web:swarm   *:8090->5000/tcp
++ sudo docker stack ps practice --filter desired-state=running
+ID             NAME             IMAGE                NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+lhz4aislvk41   practice_db.1    mysql:8              worker2   Running         Running 44 seconds ago             
+kdivdtzwg9qi   practice_web.1   practice-web:swarm   worker1   Running         Running 45 seconds ago             
++ curl -fsS -H 'X-Real-IP: 127.0.0.1' http://127.0.0.1:8090/
+"TIME: 2026-12-20 16:26:24, IP: 127.0.0.1"+ echo
+
++ curl -fsS http://127.0.0.1:8090/requests
+{"total_records":2,"records":[{"id":2,"request_date":"2026-12-20 16:26:24","request_ip":"127.0.0.1"},{"id":1,"request_date":"2026-12-20 16:26:09","request_ip":"127.0.0.1"}]}+ echo
+

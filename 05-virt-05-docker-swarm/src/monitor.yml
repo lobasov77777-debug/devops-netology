@@ -1,0 +1,67 @@
+version: "3.8"
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    networks: [metrics]
+    command: ["--path.rootfs=/host"]
+    volumes: ["/:/host:ro"]
+    deploy:
+      mode: global
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    networks: [metrics]
+    configs:
+      - source: prometheus
+        target: /etc/prometheus/prometheus.yml
+    ports: ["9090:9090"]
+    volumes: ["tsdb:/prometheus"]
+    deploy:
+      placement:
+        constraints: ["node.role == manager"]
+  grafana:
+    image: grafana/grafana:11.6.1
+    networks: [metrics]
+    ports: ["3000:3000"]
+    secrets: [grafana_pass]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_pass
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    configs:
+      - source: dashboard
+        target: /etc/grafana/lab/swarm.json
+      - source: provisioning
+        target: /etc/grafana/provisioning/dashboards/swarm.yml
+      - source: datasource
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+    volumes: ["grafana:/var/lib/grafana"]
+    deploy:
+      placement:
+        constraints: ["node.role == manager"]
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    networks: [metrics]
+    deploy:
+      placement:
+        constraints: ["node.role == manager"]
+configs:
+  prometheus:
+    file: ./prometheus.yml
+  dashboard:
+    file: ./dashboard.json
+  provisioning:
+    file: ./dashboards.yml
+  datasource:
+    file: ./datasource.yml
+secrets:
+  grafana_pass:
+    external: true
+networks:
+  metrics:
+    driver: overlay
+    driver_opts:
+      com.docker.network.driver.mtu: "1400"
+volumes:
+  tsdb: {}
+  grafana: {}

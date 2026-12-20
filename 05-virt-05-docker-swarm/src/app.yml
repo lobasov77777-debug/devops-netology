@@ -1,0 +1,36 @@
+version: "3.8"
+services:
+  db:
+    image: mysql:8
+    networks: [backend]
+    environment:
+      MYSQL_DATABASE: virtd
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes: ["data:/var/lib/mysql"]
+    deploy:
+      placement:
+        constraints: ["node.hostname == worker2"]
+  web:
+    image: practice-web:swarm
+    networks: [backend]
+    environment:
+      DB_HOST: db
+      DB_NAME: virtd
+      DB_USER: app
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+    ports: ["8090:5000"]
+    deploy:
+      placement:
+        constraints: ["node.hostname == worker1"]
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+networks:
+  backend:
+    driver: overlay
+    driver_opts:
+      com.docker.network.driver.mtu: "1400"
+volumes:
+  data: {}

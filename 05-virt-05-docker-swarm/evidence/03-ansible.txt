@@ -1,0 +1,22 @@
+$ ansible-playbook -i inventory.yml site.yml
+PLAY [Prepare Docker] **********************************************************
+TASK [Install Docker on each node] *********************************************
+TASK [Enable the daemon] *******************************************************
+TASK [Read current Swarm status] ***********************************************
+PLAY [Bootstrap leader] ********************************************************
+TASK [Initialize Swarm] ********************************************************
+TASK [Obtain the worker token] *************************************************
+PLAY [Connect workers] *********************************************************
+TASK [Join over private network] ***********************************************
+PLAY [Deploy the monitoring stack] *********************************************
+TASK [Show nodes] **************************************************************
+TASK [debug] *******************************************************************
+TASK [Create Grafana secret] ***************************************************
+TASK [Deploy from the manager] *************************************************
+TASK [Wait for Grafana] ********************************************************
+TASK [debug] *******************************************************************
+        "database": "ok",
+PLAY RECAP *********************************************************************
+manager                    : ok=11   changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+worker1                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+worker2                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

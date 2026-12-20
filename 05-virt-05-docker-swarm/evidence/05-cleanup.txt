@@ -1,0 +1,18 @@
+[app] terraform destroy
+terraform_data.configure: Destruction complete after 0s
+yandex_compute_instance.node["manager"]: Destruction complete after 28s
+yandex_compute_instance.node["worker2"]: Destruction complete after 34s
+yandex_compute_instance.node["worker1"]: Destruction complete after 34s
+yandex_vpc_security_group.lab: Destruction complete after 2s
+yandex_vpc_subnet.lab: Destruction complete after 8s
+Destroy complete! Resources: 6 destroyed.
+
+[monitor] terraform destroy
+terraform_data.configure: Destruction complete after 0s
+yandex_compute_instance.node["worker2"]: Destruction complete after 29s
+yandex_compute_instance.node["worker1"]: Destruction complete after 31s
+yandex_compute_instance.node["manager"]: Destruction complete after 35s
+yandex_vpc_security_group.lab: Destruction complete after 1s
+yandex_vpc_subnet.lab: Destruction complete after 7s
+Destroy complete! Resources: 6 destroyed.
+
